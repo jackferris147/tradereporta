@@ -4551,7 +4551,7 @@ function parseWO(){
   document.getElementById('wo-btn').disabled = true;
   setPill('wo-status','Reading work order...','work');
   callAI({
-    model:'claude-sonnet-4-5',max_tokens:800,
+    model:'claude-sonnet-4-6',max_tokens:800,
     messages:[{role:'user',content:'Extract job details from this work order. The CLIENT is the company that issued this PO to JFR Roofing - look at who sent it (e.g. ARC Projects, a strata manager), NOT the insurance company. The INSURER is the insurance company (e.g. AAI Limited). Return ONLY JSON no markdown:\n{"client":"","ref":"","cm":"","cmemail":"","insurer":"","insurerref":"","customer":"","custphone":"","address":"","type":"roof or leak","roofmat":""}\n\nWork order:\n'+text}]
   }).then(function(data){
     if(data.error) throw new Error(data.error.message);
